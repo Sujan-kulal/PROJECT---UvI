@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UvI - You vs I</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="white-text">
+    <div class="container">
+        <!-- App Header -->
+        <header class="header">
+            <h1 class="main-title">U<span class="highlight">v</span>I</h1>
+            <p class="subtitle">You vs I</p>
+        </header>
+
+        <!-- Main Content Area -->
+        <main id="app-content" class="content-area">
+            <!-- Login Screen -->
+            <div id="login-screen" class="quiz-card">
+                <h2 class="section-title">Welcome to UvI!</h2>
+                <div class="form-group">
+                    <div class="form-item">
+                        <label>Username</label>
+                        <input type="text" id="username" class="input-field">
+                    </div>
+                    <div class="form-item">
+                        <label>Password</label>
+                        <input type="password" id="password" class="input-field">
+                    </div>
+                    <button id="login-btn" class="btn btn-primary">Login</button>
+                    <button id="signup-btn" class="btn btn-secondary">Create Account</button>
+                </div>
+            </div>
+
+            <!-- Lobby Screen -->
+            <div id="lobby-screen" class="quiz-card hidden">
+                <h2 class="section-title">Game Lobby</h2>
+                <div id="user-info" class="user-info">
+                    <p>Logged in as: <span id="logged-user" class="bold"></span></p>
+                    <p>Score: <span id="user-score">0 wins | 0 losses</span></p>
+                </div>
+                <button id="start-quiz-btn" class="btn btn-primary pulse-animation">Find Opponent</button>
+                <button id="logout-btn" class="btn btn-secondary">Logout</button>
+                <div id="match-history" class="match-history">
+                    <h3 class="history-title">Your Match History</h3>
+                    <div id="history-list" class="history-list"></div>
+                </div>
+            </div>
+
+            <!-- Quiz Screen -->
+            <div id="quiz-screen" class="quiz-card hidden">
+                <div class="score-board">
+                    <div class="player">
+                        <div id="player1-name" class="player-name">You</div>
+                        <div id="player1-score" class="player-score">0</div>
+                    </div>
+                    <div class="versus">
+                        <div class="vs-label">VS</div>
+                        <div class="rule-text">First to 3 points wins</div>
+                    </div>
+                    <div class="player">
+                        <div id="player2-name" class="player-name">Opponent</div>
+                        <div id="player2-score" class="player-score">0</div>
+                    </div>
+                </div>
+
+                <div id="question-container" class="question-container">
+                    <p id="question-text" class="question-text">Waiting for question...</p>
+                </div>
+
+                <!-- Timer Display -->
+                <div id="timer-display" class="timer hidden">30</div>
+
+                <!-- Answer Buttons -->
+                <div id="answer-container" class="answers">
+                    <button class="answer-btn btn btn-secondary">Option 1</button>
+                    <button class="answer-btn btn btn-secondary">Option 2</button>
+                    <button class="answer-btn btn btn-secondary">Option 3</button>
+                    <button class="answer-btn btn btn-secondary">Option 4</button>
+                </div>
+
+                <div id="result-feedback" class="result-feedback hidden">
+                    <p id="result-text" class="result-text"></p>
+                    <button id="next-question-btn" class="btn btn-primary">Next Question</button>
+                </div>
+
+                <div id="winner-display" class="winner-display hidden">
+                    <h3 id="winner-text" class="winner-text"></h3>
+                    <button id="play-again-btn" class="btn btn-primary">Play Again</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
